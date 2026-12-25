@@ -101,6 +101,6 @@ Profiled directly against `bigquery-public-data.ga4_obfuscated_sample_ecommerce.
 - [x] **Phase 00:** Foundation & Environment Setup
 - [x] **Phase 01:** Data Discovery & Profiling
 - [x] **Phase 02:** SQL Engineering (Staging -> Intermediate -> Marts)
-- [ ] **Phase 03:** Advanced Analytics (Funnel, Cohort, Segmentation)
+- [x] **Phase 03:** Advanced Analytics (Funnel, Cohort, Segmentation)
 - [ ] **Phase 04:** Looker Studio Dashboard & KPI Reconciliation
 - [ ] **Phase 05:** Storytelling & Finalization
