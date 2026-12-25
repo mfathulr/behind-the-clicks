@@ -1,0 +1,76 @@
+# === Local Project Planning & AI / Dev Process (Do Not Commit) ===
+PROJECT_BRIEF.md
+local-template/
+dashboard-template/
+prototype/
+
+# AI assistants, skills, prompts, and agent configs
+.agent/
+.agents/
+.claude/
+.cursor/
+.gemini/
+.windsurf/
+.github/copilot-instructions.md
+.cursorrules
+.clauderules
+skills/
+.skills/
+CLAUDE.md
+GEMINI.md
+AGENTS.md
+
+# Development process, audits, and scratch artifacts
+audit/
+audits/
+*audit*.md
+*audit*.json
+*audit*.txt
+.antislop-pixel/
+scratch/
+tmp/
+temp/
+notes/
+
+# === Secrets & Credentials ===
+.env
+.env.*
+!.env.example
+credentials/
+secrets/
+*service-account*.json
+*gcp-key*.json
+*bigquery*key*.json
+
+# === Data Files (Local Raw / Intermediate Exports) ===
+data/
+*.csv
+*.parquet
+*.json.gz
+*.ndjson
+
+# === Python & Jupyter ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# === Node / Local Frontend Tooling ===
+node_modules/
+.next/
+dist/
+build/
+
+# === Logs, OS & IDE ===
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
