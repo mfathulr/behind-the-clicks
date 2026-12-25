@@ -5,8 +5,7 @@
 -- Target: {gcp_project_id}.{staging_dataset}.stg_items
 
 CREATE OR REPLACE TABLE `{gcp_project_id}.{staging_dataset}.stg_items`
-PARTITION BY event_date
-CLUSTER BY event_name, item_id AS
+CLUSTER BY event_date, event_name, item_id AS
 
 SELECT
   PARSE_DATE('%Y%m%d', event_date) AS event_date,

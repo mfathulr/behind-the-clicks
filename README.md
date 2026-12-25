@@ -15,7 +15,7 @@ This project investigates four core e-commerce pillars:
 - **Conversion:** User-level & session-level funnels (open vs. sequential), drop-off bottlenecks, and purchaser vs. non-purchaser behavior.
 - **Retention:** Returning behavior, cohort retention, and repeat-purchase patterns.
 
-**North Star Metric:** **Purchasers** — distinct users completing at least one valid purchase within the reporting period.
+**North Star Metric:** **Purchasers** (distinct users completing at least one valid purchase within the reporting period).
 
 ---
 
@@ -86,21 +86,21 @@ behind-the-clicks/
 
 ## Data Quality Baseline (Phase 01 Validated)
 
-Profiled directly against `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` (**2020-11-01 – 2021-01-31**, 92 daily tables):
+Profiled directly against `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` (**2020-11-01 to 2021-01-31**, 92 daily tables):
 
-- **Scale:** 4,295,584 events | 270,154 distinct `user_pseudo_id` | 4,419 distinct purchasers | $362,165 raw `purchase_revenue_in_usd`.
+- **Scale:** 4,295,584 events | 270,154 distinct `user_pseudo_id` | 360,129 sessions | 4,419 distinct purchasers.
 - **Identity:** `user_id` is 100% NULL; user-level analysis uses `user_pseudo_id` (no cross-device stitching).
-- **Sessions:** `ga_session_id` has 100% coverage; `session_engaged` appears in both `string_value` (3.68M) and `int_value` (313K) and must be coalesced.
-- **Transactions:** 5,692 `purchase` events contain 4,786 valid `transaction_id` records (4,451 distinct, 335 duplicate IDs) and 906 missing/placeholder IDs — handled explicitly in `int_transactions`.
+- **Sessions:** `ga_session_id` has 100% coverage; `session_engaged` appears in both `string_value` (3.68M) and `int_value` (313K) and is coalesced in `stg_events`.
+- **Transactions:** 5,692 raw `purchase` events ($362,165 raw) deduplicate to 5,357 transactions ($339,457 deduplicated: 4,451 valid `transaction_id` + 906 missing-ID flagged), removing 335 duplicate transaction events ($22,708 overcount).
 - **Traffic Attribution:** 33.5% of events have obfuscated/placeholder `traffic_source.source` and are preserved as `Unattributed / Obfuscated`.
 
 ---
 
 ## Project Status
 
-- [x] **Phase 00** — Foundation & Environment Setup
-- [x] **Phase 01** — Data Discovery & Profiling
-- [ ] **Phase 02** — SQL Engineering (Staging → Intermediate → Marts)
-- [ ] **Phase 03** — Advanced Analytics (Funnel, Cohort, Segmentation)
-- [ ] **Phase 04** — Looker Studio Dashboard & KPI Reconciliation
-- [ ] **Phase 05** — Storytelling & Finalization
+- [x] **Phase 00:** Foundation & Environment Setup
+- [x] **Phase 01:** Data Discovery & Profiling
+- [x] **Phase 02:** SQL Engineering (Staging -> Intermediate -> Marts)
+- [ ] **Phase 03:** Advanced Analytics (Funnel, Cohort, Segmentation)
+- [ ] **Phase 04:** Looker Studio Dashboard & KPI Reconciliation
+- [ ] **Phase 05:** Storytelling & Finalization

@@ -5,7 +5,7 @@
 -- Target: {gcp_project_id}.{marts_dataset}.mart_executive_kpi
 
 CREATE OR REPLACE TABLE `{gcp_project_id}.{marts_dataset}.mart_executive_kpi`
-PARTITION BY report_date AS
+CLUSTER BY report_date AS
 
 WITH daily_sessions AS (
   SELECT

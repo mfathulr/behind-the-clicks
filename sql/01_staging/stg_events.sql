@@ -4,9 +4,9 @@
 -- Source: {source_project}.{source_dataset}.events_*
 -- Target: {gcp_project_id}.{staging_dataset}.stg_events
 
+-- Note: Clustered (not date-partitioned) to stay compatible with BigQuery Sandbox 60-day partition expiration on 2020-2021 dates.
 CREATE OR REPLACE TABLE `{gcp_project_id}.{staging_dataset}.stg_events`
-PARTITION BY event_date
-CLUSTER BY event_name, user_pseudo_id AS
+CLUSTER BY event_date, event_name, user_pseudo_id AS
 
 WITH base AS (
   SELECT

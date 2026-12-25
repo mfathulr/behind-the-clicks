@@ -8,8 +8,7 @@
 -- Target: {gcp_project_id}.{marts_dataset}.mart_funnel
 
 CREATE OR REPLACE TABLE `{gcp_project_id}.{marts_dataset}.mart_funnel`
-PARTITION BY report_date
-CLUSTER BY funnel_scope, funnel_type, device_category, traffic_channel AS
+CLUSTER BY report_date, funnel_scope, funnel_type, device_category AS
 
 WITH session_flags AS (
   SELECT

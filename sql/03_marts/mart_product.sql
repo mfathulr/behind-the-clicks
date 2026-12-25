@@ -5,8 +5,7 @@
 -- Target: {gcp_project_id}.{marts_dataset}.mart_product
 
 CREATE OR REPLACE TABLE `{gcp_project_id}.{marts_dataset}.mart_product`
-PARTITION BY report_date
-CLUSTER BY item_category, item_id AS
+CLUSTER BY report_date, item_category, item_id AS
 
 SELECT
   event_date AS report_date,

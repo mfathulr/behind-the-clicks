@@ -5,8 +5,7 @@
 -- Target: {gcp_project_id}.{intermediate_dataset}.int_user_journey
 
 CREATE OR REPLACE TABLE `{gcp_project_id}.{intermediate_dataset}.int_user_journey`
-PARTITION BY event_date
-CLUSTER BY session_key, event_name AS
+CLUSTER BY event_date, session_key, event_name AS
 
 WITH journey_events AS (
   SELECT

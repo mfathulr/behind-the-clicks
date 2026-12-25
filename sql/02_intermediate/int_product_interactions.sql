@@ -5,8 +5,7 @@
 -- Target: {gcp_project_id}.{intermediate_dataset}.int_product_interactions
 
 CREATE OR REPLACE TABLE `{gcp_project_id}.{intermediate_dataset}.int_product_interactions`
-PARTITION BY event_date
-CLUSTER BY item_category, item_id, event_name AS
+CLUSTER BY event_date, item_category, item_id, event_name AS
 
 SELECT
   event_date,

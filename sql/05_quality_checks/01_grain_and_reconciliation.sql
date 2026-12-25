@@ -3,10 +3,10 @@
 -- Expected result: Every check returns status = 'PASS' and failed_rows = 0.
 
 WITH checks AS (
-  -- 1. stg_events grain uniqueness
+  -- 1. stg_events grain uniqueness and non-empty check
   SELECT
     'stg_events_unique_event_id' AS check_name,
-    COUNT(*) - COUNT(DISTINCT event_id) AS failed_rows,
+    (COUNT(*) - COUNT(DISTINCT event_id)) + IF(COUNT(*) = 0, 1, 0) AS failed_rows,
     CONCAT('rows=', CAST(COUNT(*) AS STRING), ', distinct_ids=', CAST(COUNT(DISTINCT event_id) AS STRING)) AS details
   FROM `{gcp_project_id}.{staging_dataset}.stg_events`
 

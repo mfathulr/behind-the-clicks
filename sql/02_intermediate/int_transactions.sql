@@ -9,8 +9,7 @@
 -- Target: {gcp_project_id}.{intermediate_dataset}.int_transactions
 
 CREATE OR REPLACE TABLE `{gcp_project_id}.{intermediate_dataset}.int_transactions`
-PARTITION BY transaction_date
-CLUSTER BY has_valid_transaction_id, user_pseudo_id AS
+CLUSTER BY transaction_date, has_valid_transaction_id, user_pseudo_id AS
 
 WITH raw_purchases AS (
   SELECT

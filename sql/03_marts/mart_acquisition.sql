@@ -5,8 +5,7 @@
 -- Target: {gcp_project_id}.{marts_dataset}.mart_acquisition
 
 CREATE OR REPLACE TABLE `{gcp_project_id}.{marts_dataset}.mart_acquisition`
-PARTITION BY report_date
-CLUSTER BY traffic_channel, device_category AS
+CLUSTER BY report_date, traffic_channel, device_category AS
 
 WITH session_agg AS (
   SELECT

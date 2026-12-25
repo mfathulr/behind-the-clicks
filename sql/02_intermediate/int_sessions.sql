@@ -5,8 +5,7 @@
 -- Target: {gcp_project_id}.{intermediate_dataset}.int_sessions
 
 CREATE OR REPLACE TABLE `{gcp_project_id}.{intermediate_dataset}.int_sessions`
-PARTITION BY session_date
-CLUSTER BY device_category, traffic_channel, user_pseudo_id AS
+CLUSTER BY session_date, device_category, traffic_channel, user_pseudo_id AS
 
 SELECT
   session_key,
